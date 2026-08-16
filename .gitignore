@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Streamlit Configuration
+.streamlit/*
+!.streamlit/config.toml
+
+# Environment & IDEs
+.env
+.venv
+venv/
+ENV/
+env/
+.vscode/
+.idea/
+
+# Tool-specific metadata (Antigravity & Gemini)
+.gemini/
+.system_generated/
+scratch/
+walkthrough.md
+task.md
+implementation_plan.md
+factorylens_final_audit.md
+factorylens_module6_audit.md
+*.log

@@ -1,0 +1,442 @@
+/* ==========================================================================
+   FactoryLens Global Design System Stylesheet - Modern Slate & Concrete Light
+   ========================================================================== */
+
+/* 1. Global Typography & Core Variables */
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #2C3539;
+    background-color: #F6F5F2;
+}
+
+/* Page entrance animation */
+[data-testid="stAppViewContainer"] {
+    animation: page-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide Streamlit Native Sidebar Navigation list */
+div[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* 2. Structured Layouts & Containers */
+.kpi-container {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E3DF;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 2px 8px -2px rgba(44, 53, 57, 0.04), 0 1px 3px 0 rgba(44, 53, 57, 0.02);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Premium micro-shadow scale interaction on hover */
+.kpi-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px -6px rgba(44, 53, 57, 0.08), 0 3px 10px -1px rgba(44, 53, 57, 0.04);
+}
+
+/* Vertical left-border status tags */
+.kpi-indicator-optimal {
+    border-left: 4px solid #1C7A54;
+}
+
+.kpi-indicator-warning {
+    border-left: 4px solid #D47A2A;
+}
+
+.kpi-indicator-failure {
+    border-left: 4px solid #B83E3E;
+    animation: alert-pulse-border 2s infinite ease-in-out;
+}
+
+.kpi-indicator-info {
+    border-left: 4px solid #8C7D70;
+}
+
+/* Label & Data Typographies */
+.kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8C7D70;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: 300;
+    color: #2C3539;
+    line-height: 1.15;
+    transition: color 0.2s ease;
+}
+
+.kpi-container:hover .kpi-value {
+    color: #000000;
+}
+
+.kpi-trend {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trend-up {
+    color: #1C7A54;
+}
+
+.trend-down {
+    color: #B83E3E;
+}
+
+/* 3. Reusable UI Components */
+
+/* Elegant Divider Lines */
+.custom-divider {
+    height: 1px;
+    background: linear-gradient(to right, #E5E3DF 0%, rgba(229, 227, 223, 0.2) 100%);
+    margin: 20px 0;
+    border: none;
+}
+
+/* Status Badge Pills */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+}
+
+.badge-optimal {
+    color: #1C7A54;
+    background-color: rgba(28, 122, 84, 0.08);
+    border-color: rgba(28, 122, 84, 0.16);
+}
+
+.badge-warning {
+    color: #D47A2A;
+    background-color: rgba(212, 122, 42, 0.08);
+    border-color: rgba(212, 122, 42, 0.16);
+}
+
+.badge-failure {
+    color: #B83E3E;
+    background-color: rgba(184, 62, 62, 0.08);
+    border-color: rgba(184, 62, 62, 0.16);
+    animation: alert-pulse-badge-border 2s infinite ease-in-out;
+}
+
+/* Executive Insights Panel */
+.insight-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E3DF;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 18px;
+    box-shadow: 0 2px 6px rgba(44, 53, 57, 0.03);
+}
+
+.insight-header {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2C3539;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.insight-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #60686B;
+    line-height: 1.7;
+}
+
+.insight-list li {
+    margin-bottom: 8px;
+}
+
+.insight-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Empty State / No Data Placeholder */
+.empty-state-container {
+    border: 2px dashed #E5E3DF;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin: 20px 0;
+}
+
+.empty-state-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2C3539;
+    margin: 12px 0 4px 0;
+}
+
+.empty-state-subtitle {
+    font-size: 13px;
+    color: #8C7D70;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* 4. Native Streamlit Component Custom Overrides */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E3DF;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 3px rgba(44, 53, 57, 0.04);
+}
+
+/* Reusable fade-in wrapper for custom HTML content */
+.fade-in-container {
+    animation: block-fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Streamlit primary button style override */
+.stButton > button[kind="primary"] {
+    background-color: #2C3539 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #2C3539 !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #1a2022 !important;
+    border-color: #1a2022 !important;
+    transform: translateY(-1px);
+}
+
+/* Streamlit secondary button style override */
+.stButton > button[kind="secondary"] {
+    background-color: transparent !important;
+    color: #2C3539 !important;
+    border: 1px solid #E5E3DF !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: rgba(44, 53, 57, 0.04) !important;
+    border-color: #2C3539 !important;
+}
+
+/* Custom override for buttons inside the navigation columns to look like flat horizontal tabs */
+div[data-testid="column"] button {
+    background-color: transparent !important;
+    color: #2C3539 !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
+    padding: 6px 12px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+    text-transform: capitalize !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+div[data-testid="column"] button:hover {
+    background-color: rgba(44, 53, 57, 0.05) !important;
+    color: #000000 !important;
+}
+
+div[data-testid="column"] button[kind="primary"] {
+    background-color: rgba(44, 53, 57, 0.08) !important;
+    color: #2C3539 !important;
+    border-bottom: 2px solid #8C7D70 !important;
+    border-radius: 0px !important;
+    font-weight: 600 !important;
+}
+
+/* 5. Design System Keyframe Animations */
+@keyframes page-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes block-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alert-pulse-border {
+    0% { border-left-color: #B83E3E; }
+    50% { border-left-color: rgba(184, 62, 62, 0.35); }
+    100% { border-left-color: #B83E3E; }
+}
+
+@keyframes alert-pulse-badge-border {
+    0% { border-color: rgba(184, 62, 62, 0.16); box-shadow: 0 0 0 0px rgba(184, 62, 62, 0.1); }
+    50% { border-color: rgba(184, 62, 62, 0.5); box-shadow: 0 0 0 4px rgba(184, 62, 62, 0.05); }
+    100% { border-color: rgba(184, 62, 62, 0.16); box-shadow: 0 0 0 0px rgba(184, 62, 62, 0.1); }
+}
+
+/* 6. Dynamic Grid & Responsiveness Overrides */
+@media (max-width: 992px) {
+    .kpi-value {
+        font-size: 26px;
+    }
+}
+
+/* Sidebar Custom Restyling */
+section[data-testid="stSidebar"] {
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #E5E3DF;
+}
+
+/* Clean scrollbar overrides */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #F6F5F2;
+}
+::-webkit-scrollbar-thumb {
+    background: #D4D0CD;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #8C7D70;
+}
+
+/* ==========================================================================
+   Module 7: Premium Layout Classes
+   ========================================================================== */
+
+.login-left-container {
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-brand-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2C3539;
+    letter-spacing: -0.04em;
+    margin: 0;
+}
+
+.login-brand-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8C7D70;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+}
+
+.login-tagline {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2C3539;
+    margin: 24px 0;
+    border-left: 3px solid #8C7D70;
+    padding-left: 12px;
+}
+
+.premium-feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E3DF;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(44, 53, 57, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.premium-feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(44, 53, 57, 0.05);
+}
+
+.premium-feature-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #2C3539;
+    font-size: 14px;
+}
+
+.premium-feature-desc {
+    font-size: 12px;
+    color: #8C7D70;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.login-floating-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E3DF;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px -10px rgba(44, 53, 57, 0.08), 0 10px 20px -5px rgba(44, 53, 57, 0.04);
+    margin-top: 20px;
+}
+
+.login-card-header {
+    margin-bottom: 28px;
+}
+
+.login-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2C3539;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.login-card-subtitle {
+    font-size: 13px;
+    color: #8C7D70;
+    margin-top: 4px;
+}
+
+.login-footer-text {
+    text-align: center;
+    font-size: 11px;
+    color: #8C7D70;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E3DF;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E3DF !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    box-shadow: 0 10px 30px rgba(44, 53, 57, 0.06) !important;
+}
