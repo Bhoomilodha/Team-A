@@ -1,1 +1,0 @@
-# FactoryLens view templates package
